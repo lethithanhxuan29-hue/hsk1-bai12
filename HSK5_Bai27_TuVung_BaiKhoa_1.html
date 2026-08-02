@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HSK5 · Bài 27 — Từ vựng &amp; Bài khóa</title>
+<style>
+  :root{
+    --paper:#F6F1E3;
+    --paper-2:#EFE7D2;
+    --card:#FCFAF3;
+    --ink:#2B2620;
+    --ink-soft:#6b6152;
+    --line:rgba(43,38,32,0.10);
+    --seal:#B7282E;
+    --seal-dark:#8C1E23;
+    --jade:#3F7A5C;
+    --jade-bg:#E4F1EA;
+    --gold:#C9A227;
+    --wrong-bg:#FBE7E6;
+    --radius:14px;
+    --shadow: 0 6px 20px rgba(43,38,32,0.10);
+    font-family: "PingFang SC","Microsoft YaHei","Noto Sans SC","Segoe UI",Helvetica,Arial,sans-serif;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:
+      radial-gradient(1100px 500px at 15% -10%, #fffaf0 0%, transparent 60%),
+      var(--paper);
+    color:var(--ink);
+    min-height:100vh;
+    padding:28px 16px 60px;
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.01ms !important; transition-duration:0.01ms !important;}
+  }
+  .app{max-width:960px;margin:0 auto;}
+
+  /* ---------- Header ---------- */
+  .header{
+    position:relative;
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:26px 26px 20px;
+    box-shadow:var(--shadow);
+    overflow:hidden;
+    animation:riseIn .5s ease both;
+  }
+  .header::before{
+    content:"";
+    position:absolute; inset:0;
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size:34px 34px;
+    opacity:.6;
+    pointer-events:none;
+  }
+  .eyebrow{
+    position:relative;
+    font-size:12.5px; letter-spacing:.14em; text-transform:uppercase;
+    color:var(--seal); font-weight:700; margin:0 0 6px;
+  }
+  h1{
+    position:relative;
+    margin:0 0 4px; font-size:clamp(22px,4vw,30px); line-height:1.25;
+  }
+  h1 .zh{color:var(--seal); font-weight:800;}
+  .subtitle{position:relative; margin:0; color:var(--ink-soft); font-size:14.5px;}
+
+  .meta-bar{
+    position:relative;
+    display:flex; flex-wrap:wrap; gap:14px; align-items:center; justify-content:space-between;
+    margin-top:20px; padding-top:16px; border-top:1px dashed var(--line);
+  }
+  .timer{
+    display:flex; align-items:center; gap:8px;
+    font-variant-numeric:tabular-nums; font-weight:700; font-size:19px;
+    background:var(--paper-2); border:1px solid var(--line);
+    padding:7px 14px; border-radius:999px;
+  }
+  .timer.low{color:var(--seal); animation:pulse 1s ease-in-out infinite;}
+  .progress-wrap{flex:1; min-width:180px;}
+  .progress-label{font-size:12px; color:var(--ink-soft); margin-bottom:5px; display:flex; justify-content:space-between;}
+  .progress-track{height:9px; background:var(--paper-2); border-radius:999px; overflow:hidden; border:1px solid var(--line);}
+  .progress-fill{height:100%; width:0%; background:linear-gradient(90deg,var(--jade),var(--gold)); transition:width .35s ease;}
+
+  /* ---------- Buttons ---------- */
+  .btn{
+    border:none; cursor:pointer; font-weight:700; font-size:14.5px;
+    padding:10px 20px; border-radius:999px; transition:transform .15s ease, box-shadow .15s ease, opacity .15s ease;
+    font-family:inherit;
+  }
+  .btn:hover{transform:translateY(-2px);}
+  .btn:active{transform:translateY(0);}
+  .btn-primary{background:var(--seal); color:#fff; box-shadow:0 6px 16px rgba(183,40,46,.28);}
+  .btn-primary:disabled{opacity:.45; cursor:not-allowed; transform:none;}
+  .btn-ghost{background:transparent; color:var(--ink); border:1.5px solid var(--line);}
+  .btn-jade{background:var(--jade); color:#fff; box-shadow:0 6px 16px rgba(63,122,92,.28);}
+  .btn-small{padding:6px 14px; font-size:12.5px;}
+
+  /* ---------- Section title ---------- */
+  .section-title{
+    display:flex; align-items:baseline; gap:10px; margin:34px 0 14px; flex-wrap:wrap;
+  }
+  .section-title h2{margin:0; font-size:19px;}
+  .section-title .cnt{color:var(--ink-soft); font-size:13px;}
+  .toggle-btn{margin-left:auto;}
+
+  /* ---------- Vocab section ---------- */
+  .vocab-grid{
+    display:grid; grid-template-columns:repeat(auto-fill,minmax(255px,1fr));
+    gap:14px;
+  }
+  .vocab-card{
+    position:relative;
+    background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
+    padding:16px 16px 14px; box-shadow:var(--shadow);
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size:20px 20px;
+    animation:riseIn .45s ease both;
+  }
+  .vocab-index{
+    position:absolute; top:10px; right:12px;
+    width:22px; height:22px; border-radius:50%;
+    background:var(--seal); color:#fff; font-size:11px; font-weight:700;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .vocab-han{font-size:26px; font-weight:800; margin-bottom:2px;}
+  .vocab-pinyin{color:var(--seal-dark); font-size:13.5px; font-weight:600; margin-bottom:6px;}
+  .vocab-vi{font-size:14px; margin-bottom:10px;}
+  .vocab-vi b{color:var(--jade);}
+  .vocab-example{border-top:1px dashed var(--line); padding-top:8px; font-size:13px; line-height:1.55;}
+  .vocab-example .ex-han{font-weight:600;}
+  .vocab-example .ex-vi{color:var(--ink-soft);}
+
+  /* ---------- Passage section ---------- */
+  .passage-card{
+    background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
+    padding:18px 20px; margin-bottom:14px; box-shadow:var(--shadow);
+    animation:riseIn .4s ease both;
+  }
+  .passage-top{display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;}
+  .passage-title{font-weight:700; font-size:14.5px; color:var(--seal-dark);}
+  .vi-block{display:none; margin-top:10px; padding-top:10px; border-top:1px dashed var(--line); color:var(--ink-soft); font-size:13.5px; line-height:1.7;}
+  .vi-block.show{display:block;}
+  .passage-para{font-size:15.5px; line-height:1.9;}
+
+  /* ---------- Quiz ---------- */
+  .question-card{
+    background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
+    padding:18px 18px 16px; margin-bottom:14px; box-shadow:var(--shadow);
+    animation:riseIn .4s ease both;
+  }
+  .q-top{display:flex; align-items:center; gap:10px; margin-bottom:10px; flex-wrap:wrap;}
+  .q-num{font-size:12.5px; color:var(--ink-soft); font-weight:700;}
+  .q-badge{
+    font-size:11.5px; font-weight:700; padding:3px 10px; border-radius:999px;
+    background:var(--jade-bg); color:var(--jade); letter-spacing:.02em;
+  }
+  .q-badge.reading{background:#EAE1F7; color:#6B3FA0;}
+  .q-prompt{font-size:16px; margin-bottom:4px; line-height:1.6;}
+  .q-prompt.zh{font-size:19px; font-weight:700;}
+  .q-hint{color:var(--ink-soft); font-size:13px; margin-bottom:12px;}
+  .options{display:grid; grid-template-columns:repeat(2,1fr); gap:10px; margin-top:10px;}
+  .options.tf{grid-template-columns:repeat(2,1fr); max-width:340px;}
+  @media (max-width:560px){ .options{grid-template-columns:1fr;} }
+  .option-btn{
+    text-align:left; background:var(--paper-2); border:1.5px solid var(--line); border-radius:10px;
+    padding:10px 12px; font-size:14px; cursor:pointer; transition:all .15s ease;
+    font-family:inherit; color:var(--ink); line-height:1.45;
+  }
+  .option-btn.zh{font-size:15.5px; font-weight:600;}
+  .option-btn:hover{border-color:var(--seal); background:#fff;}
+  .option-btn.selected{border-color:var(--seal); background:#fff; box-shadow:0 0 0 2px rgba(183,40,46,.15);}
+  .option-btn.correct{background:var(--jade-bg); border-color:var(--jade); color:var(--jade);}
+  .option-btn.wrong{background:var(--wrong-bg); border-color:var(--seal); color:var(--seal-dark);}
+  .option-btn:disabled{cursor:default;}
+  .option-btn .mark{float:right; font-weight:800;}
+
+  .quiz-actions{
+    display:flex; gap:12px; justify-content:center; margin-top:22px; flex-wrap:wrap;
+  }
+
+  /* ---------- Fill-in text input ---------- */
+  .fill-input{
+    width:100%; max-width:280px; padding:10px 12px; border:1.5px solid var(--line); border-radius:10px;
+    font-size:16px; font-family:inherit; background:var(--paper-2); color:var(--ink);
+    transition:border-color .15s ease, background .15s ease;
+  }
+  .fill-input:focus{outline:none; border-color:var(--seal); background:#fff;}
+  .fill-input.correct{border-color:var(--jade); background:var(--jade-bg); color:var(--jade); font-weight:700;}
+  .fill-input.wrong{border-color:var(--seal); background:var(--wrong-bg); color:var(--seal-dark); font-weight:700;}
+  .fill-answer{margin-top:8px; font-size:13px; color:var(--jade); display:none;}
+  .fill-answer.show{display:block;}
+
+  /* ---------- Extended questions ---------- */
+  .extended-card{
+    background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
+    padding:16px 18px; margin-bottom:12px; box-shadow:var(--shadow);
+  }
+  .extended-q{font-size:15px; margin-bottom:8px; font-weight:600;}
+  .extended-textarea{
+    width:100%; min-height:70px; padding:10px 12px; border:1.5px solid var(--line); border-radius:10px;
+    font-family:inherit; font-size:14px; resize:vertical; background:var(--paper-2); color:var(--ink);
+  }
+  .extended-textarea:focus{outline:none; border-color:var(--seal); background:#fff;}
+  .extended-note{font-size:12px; color:var(--ink-soft); margin-top:4px;}
+
+  /* ---------- Result ---------- */
+  .result-panel{
+    display:none; text-align:center; background:var(--card); border:1px solid var(--line);
+    border-radius:var(--radius); padding:30px 20px; margin-top:20px; box-shadow:var(--shadow);
+  }
+  .result-panel.show{display:block; animation:riseIn .4s ease both;}
+  .seal-stamp{
+    width:120px; height:120px; border-radius:50%;
+    border:4px solid var(--seal); color:var(--seal);
+    display:flex; align-items:center; justify-content:center; flex-direction:column;
+    margin:0 auto 14px; transform:rotate(-8deg) scale(0);
+    animation:stampIn .5s cubic-bezier(.34,1.56,.64,1) .1s forwards;
+  }
+  .seal-stamp .score-num{font-size:28px; font-weight:800; line-height:1;}
+  .seal-stamp .score-den{font-size:11px; font-weight:700;}
+  .result-msg{font-size:16px; margin-bottom:8px;}
+  .result-breakdown{display:flex; gap:20px; justify-content:center; flex-wrap:wrap; margin-bottom:8px;}
+  .result-breakdown div{background:var(--paper-2); border:1px solid var(--line); border-radius:10px; padding:8px 16px; font-size:13.5px;}
+  .result-breakdown b{display:block; font-size:18px; color:var(--jade);}
+  .result-sub{color:var(--ink-soft); font-size:13.5px;}
+
+  /* ---------- Animations ---------- */
+  @keyframes riseIn{from{opacity:0; transform:translateY(10px);} to{opacity:1; transform:translateY(0);}}
+  @keyframes stampIn{to{transform:rotate(-8deg) scale(1);}}
+  @keyframes pulse{0%,100%{opacity:1;} 50%{opacity:.55;}}
+  @keyframes shake{0%,100%{transform:translateX(0);} 25%{transform:translateX(-4px);} 75%{transform:translateX(4px);}}
+  .shake{animation:shake .3s ease;}
+
+  footer{text-align:center; color:var(--ink-soft); font-size:12.5px; margin-top:34px;}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <div class="header">
+    <p class="eyebrow">田字格练习纸 · Phiếu luyện tập</p>
+    <h1><span class="zh">生词与课文</span> HSK5 · Bài 27</h1>
+    <p class="subtitle">39 từ vựng &amp; bài khóa "下棋的道理" · 38 câu chấm điểm (20 từ vựng + 12 đọc hiểu + 6 điền từ) · thời gian làm bài 25 phút</p>
+
+    <div class="meta-bar">
+      <div class="timer" id="timer">⏱ 25:00</div>
+      <div class="progress-wrap">
+        <div class="progress-label"><span>Tiến trình làm bài</span><span id="progressText">0/38</span></div>
+        <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-title">
+    <h2>📖 Bảng từ vựng</h2>
+    <span class="cnt">39 từ</span>
+    <button class="btn btn-ghost toggle-btn" id="toggleVocab">Ẩn bảng từ vựng</button>
+  </div>
+  <div class="vocab-grid" id="vocabGrid"></div>
+
+  <div class="section-title">
+    <h2>📜 Bài khóa: 下棋的道理</h2>
+    <span class="cnt">4 đoạn</span>
+    <button class="btn btn-ghost toggle-btn" id="toggleVi">Hiện bản dịch tất cả</button>
+  </div>
+  <div id="passageList"></div>
+
+  <div class="section-title">
+    <h2>✏️ Luyện từ vựng — 20 câu</h2>
+    <span class="cnt" id="vocabQuizCnt"></span>
+  </div>
+  <div id="vocabQuizList"></div>
+
+  <div class="section-title">
+    <h2>📝 Luyện đọc hiểu — 12 câu</h2>
+    <span class="cnt" id="readingQuizCnt"></span>
+  </div>
+  <div id="readingQuizList"></div>
+
+  <div class="section-title">
+    <h2>✍️ Bài tập điền từ — 6 câu</h2>
+    <span class="cnt">gõ chữ Hán vào ô trống</span>
+  </div>
+  <div id="fillQuizList"></div>
+
+  <div class="quiz-actions">
+    <button class="btn btn-primary" id="submitBtn">Nộp bài</button>
+    <button class="btn btn-ghost" id="restartBtn">↻ Làm lại</button>
+  </div>
+
+  <div class="result-panel" id="resultPanel">
+    <div class="seal-stamp" id="sealStamp">
+      <div class="score-num" id="scoreNum">0/38</div>
+      <div class="score-den">TỔNG ĐIỂM</div>
+    </div>
+    <div class="result-breakdown">
+      <div>Từ vựng<br><b id="scoreVocab">0/20</b></div>
+      <div>Đọc hiểu<br><b id="scoreReading">0/12</b></div>
+      <div>Điền từ<br><b id="scoreFill">0/6</b></div>
+    </div>
+    <p class="result-msg" id="resultMsg"></p>
+    <p class="result-sub" id="resultSub"></p>
+  </div>
+
+  <div class="section-title">
+    <h2>💭 Câu hỏi mở rộng</h2>
+    <span class="cnt">giáo viên chấm — không tính điểm tự động</span>
+  </div>
+  <div id="extendedList"></div>
+
+  <footer>HSK5 · Bài 27 — làm mới trang hoặc bấm "Làm lại" để nhận bộ câu hỏi từ vựng ngẫu nhiên khác.</footer>
+</div>
+
+<script>
+/* ======================= DATA: TỪ VỰNG ======================= */
+const VOCAB = [
+  {han:"象棋", pinyin:"xiàngqí", vi:"cờ tướng", exHan:"我爸爸喜欢下象棋。", exVi:"Bố tôi thích đánh cờ tướng."},
+  {han:"教练", pinyin:"jiàoliàn", vi:"huấn luyện viên", exHan:"他是我们学校的篮球教练。", exVi:"Anh ấy là huấn luyện viên bóng rổ của trường tôi."},
+  {han:"放假", pinyin:"fàngjià", vi:"nghỉ (học, lễ)", exHan:"我们下周放假。", exVi:"Tuần sau chúng tôi được nghỉ."},
+  {han:"下棋", pinyin:"xiàqí", vi:"đánh cờ", exHan:"他每天都跟朋友下棋。", exVi:"Anh ấy mỗi ngày đều đánh cờ với bạn."},
+  {han:"答应", pinyin:"dāying", vi:"đồng ý, nhận lời", exHan:"他答应明天来帮我。", exVi:"Anh ấy đã đồng ý ngày mai đến giúp tôi."},
+  {han:"损失", pinyin:"sǔnshī", vi:"tổn thất, mất mát", exHan:"这次事故造成了很大的损失。", exVi:"Vụ tai nạn này gây ra tổn thất rất lớn."},
+  {han:"棋盘", pinyin:"qípán", vi:"bàn cờ", exHan:"棋子都摆在棋盘上。", exVi:"Các quân cờ đều được xếp trên bàn cờ."},
+  {han:"剩下", pinyin:"shèngxià", vi:"còn lại", exHan:"钱都花完了，只剩下十块钱。", exVi:"Tiền đã tiêu hết, chỉ còn lại mười đồng."},
+  {han:"眼睁睁", pinyin:"yǎnzhēngzhēng", vi:"trơ mắt nhìn, bất lực nhìn", exHan:"他眼睁睁地看着机会溜走了。", exVi:"Anh ấy trơ mắt nhìn cơ hội trôi qua."},
+  {han:"将军", pinyin:"jiāngjūn", vi:"chiếu tướng (cờ)", exHan:"他一步就将军了。", exVi:"Anh ấy chỉ một nước đã chiếu tướng."},
+  {han:"不服气", pinyin:"bùfúqì", vi:"không phục", exHan:"他输了比赛，很不服气。", exVi:"Anh ấy thua trận đấu, rất không phục."},
+  {han:"运气", pinyin:"yùnqi", vi:"vận may, may mắn", exHan:"今天我的运气不好。", exVi:"Hôm nay vận may của tôi không tốt."},
+  {han:"发挥", pinyin:"fāhuī", vi:"phát huy", exHan:"他今天发挥得很好。", exVi:"Hôm nay anh ấy phát huy rất tốt."},
+  {han:"灰心", pinyin:"huīxīn", vi:"nản lòng", exHan:"考试没考好，他有点儿灰心。", exVi:"Thi không tốt, anh ấy có chút nản lòng."},
+  {han:"吸取", pinyin:"xīqǔ", vi:"rút ra, hấp thu", exHan:"我们要从失败中吸取教训。", exVi:"Chúng ta phải rút ra bài học từ thất bại."},
+  {han:"教训", pinyin:"jiàoxùn", vi:"bài học", exHan:"这次考试没考好，是一次很好的教训。", exVi:"Lần thi này không tốt, là một bài học tốt."},
+  {han:"否则", pinyin:"fǒuzé", vi:"nếu không thì", exHan:"快点儿走，否则要迟到了。", exVi:"Đi nhanh lên, nếu không sẽ trễ đấy."},
+  {han:"未必", pinyin:"wèibì", vi:"chưa chắc", exHan:"他说的话未必是真的。", exVi:"Điều anh ấy nói chưa chắc là thật."},
+  {han:"不足", pinyin:"bùzú", vi:"không đủ, thiếu", exHan:"他经验不足，需要多练习。", exVi:"Anh ấy kinh nghiệm không đủ, cần luyện tập nhiều hơn."},
+  {han:"次要", pinyin:"cìyào", vi:"thứ yếu", exHan:"这只是次要问题，不用太担心。", exVi:"Đây chỉ là vấn đề thứ yếu, không cần lo lắng quá."},
+  {han:"因素", pinyin:"yīnsù", vi:"nhân tố, yếu tố", exHan:"天气是影响比赛的重要因素。", exVi:"Thời tiết là nhân tố quan trọng ảnh hưởng đến trận đấu."},
+  {han:"心态", pinyin:"xīntài", vi:"tâm thái", exHan:"保持好心态很重要。", exVi:"Giữ tâm thái tốt rất quan trọng."},
+  {han:"珍惜", pinyin:"zhēnxī", vi:"trân trọng, quý trọng", exHan:"我们应该珍惜时间。", exVi:"Chúng ta nên trân trọng thời gian."},
+  {han:"否认", pinyin:"fǒurèn", vi:"phủ nhận", exHan:"他否认自己做错了。", exVi:"Anh ấy phủ nhận mình đã làm sai."},
+  {han:"观察", pinyin:"guānchá", vi:"quan sát", exHan:"医生仔细观察病人的情况。", exVi:"Bác sĩ quan sát kỹ tình trạng bệnh nhân."},
+  {han:"把握", pinyin:"bǎwò", vi:"sự tự tin, nắm chắc", exHan:"他对这次考试很有把握。", exVi:"Anh ấy rất tự tin về kỳ thi lần này."},
+  {han:"不假思索", pinyin:"bùjiǎsīsuǒ", vi:"không cần suy nghĩ, làm ngay", exHan:"他不假思索地回答了问题。", exVi:"Anh ấy trả lời câu hỏi mà không cần suy nghĩ."},
+  {han:"可惜", pinyin:"kěxī", vi:"đáng tiếc", exHan:"没能参加比赛，真可惜。", exVi:"Không thể tham gia thi đấu, thật đáng tiếc."},
+  {han:"相反", pinyin:"xiāngfǎn", vi:"ngược lại, trái lại", exHan:"结果和我想的相反。", exVi:"Kết quả ngược lại với những gì tôi nghĩ."},
+  {han:"谨慎", pinyin:"jǐnshèn", vi:"thận trọng", exHan:"做决定的时候要谨慎。", exVi:"Khi ra quyết định phải thận trọng."},
+  {han:"反而", pinyin:"fǎn'ér", vi:"trái lại", exHan:"他不但不生气，反而笑了。", exVi:"Anh ấy không những không giận, trái lại còn cười."},
+  {han:"原则", pinyin:"yuánzé", vi:"nguyên tắc", exHan:"诚实是做人的基本原则。", exVi:"Trung thực là nguyên tắc cơ bản của làm người."},
+  {han:"脱口而出", pinyin:"tuōkǒu'érchū", vi:"buột miệng nói ra", exHan:"他脱口而出说了实话。", exVi:"Anh ấy buột miệng nói ra sự thật."},
+  {han:"责备", pinyin:"zébèi", vi:"trách móc", exHan:"他因为迟到被老师责备了。", exVi:"Anh ấy bị thầy giáo trách móc vì đi muộn."},
+  {han:"得失", pinyin:"déshī", vi:"được và mất", exHan:"不要太在意一时的得失。", exVi:"Đừng quá để tâm đến được mất nhất thời."},
+  {han:"事先", pinyin:"shìxiān", vi:"trước, từ trước", exHan:"我们事先没有商量好。", exVi:"Chúng tôi trước đó chưa bàn bạc kỹ."},
+  {han:"舍不得", pinyin:"shěbude", vi:"tiếc, không nỡ", exHan:"她舍不得离开家乡。", exVi:"Cô ấy không nỡ rời xa quê hương."},
+  {han:"后果", pinyin:"hòuguǒ", vi:"hậu quả", exHan:"你要考虑清楚这样做的后果。", exVi:"Bạn phải suy nghĩ rõ hậu quả của việc làm như vậy."},
+  {han:"屡", pinyin:"lǚ", vi:"nhiều lần, liên tục", exHan:"他屡次考试都失败了。", exVi:"Anh ấy thi trượt hết lần này đến lần khác."}
+];
+const ALL_IDX = VOCAB.map((_,i)=>i);
+const SIMPLE_IDX = ALL_IDX; // tất cả từ đều dùng được cho dạng điền chỗ trống
+const ZH_RE = /[\u4e00-\u9fff]/;
+
+/* ======================= DATA: BÀI KHÓA ======================= */
+const PASSAGES = [
+  {
+    title:"Đoạn 1",
+    para:"我父亲是一位象棋教练。那一年，我大学放假回家，父亲要跟我下棋，我高兴地答应了。父亲让我先走三步。不到三分钟，我的棋子损失了大半，棋盘上空空的，只剩下几个子了。没办法，眼睁睁看着父亲“将军”，我输了。",
+    vi:["Bố tôi là một huấn luyện viên cờ tướng. Năm đó, tôi nghỉ hè đại học về nhà, bố muốn đánh cờ với tôi, tôi vui vẻ nhận lời. Bố cho tôi đi trước ba nước. Chưa đầy ba phút, quân cờ của tôi đã mất quá nửa, bàn cờ trống trơn, chỉ còn lại vài quân. Không còn cách nào khác, tôi đành trơ mắt nhìn bố “chiếu tướng”, tôi đã thua."]
+  },
+  {
+    title:"Đoạn 2",
+    para:"我不服气，说：“这次运气不好，再来！”第二局又输了，“这次没发挥好，我们再来”！几局下来，基本上都是不到10分钟我就败下阵来。我有些灰心。父亲看看我说：“你初学棋，输是正常的。但是你要知道输在什么地方，要吸取教训。否则，你就再下上10年，也未必能赢。”“我知道，我技术没你好，经验也不足。”“这只是次要因素，不是最重要的。”“那最重要的是什么？”我奇怪地问。“最重要的问题在于你心态不对。你不够珍惜你的棋子。”“怎么不珍惜呀？我每走一步，都想半天。”我否认说。",
+    vi:["Tôi không phục, nói: “Lần này vận không tốt, đánh lại!” Ván thứ hai lại thua, “Lần này phát huy không tốt, chúng ta đánh lại!” Đánh mấy ván liền, hầu như chưa đầy 10 phút là tôi đã thua trận. Tôi có phần nản lòng. Bố nhìn tôi nói: “Con mới học cờ, thua là chuyện bình thường. Nhưng con phải biết mình thua ở chỗ nào, phải rút ra bài học. Nếu không, con có đánh thêm 10 năm nữa cũng chưa chắc thắng được.” “Con biết, kỹ thuật của con không bằng bố, kinh nghiệm cũng không đủ.” “Đó chỉ là nhân tố thứ yếu, không phải điều quan trọng nhất.” “Vậy điều quan trọng nhất là gì?” Tôi ngạc nhiên hỏi. “Vấn đề quan trọng nhất là tâm thái của con không đúng. Con không đủ trân trọng quân cờ của mình.” “Sao lại không trân trọng chứ? Mỗi nước đi con đều suy nghĩ rất lâu.” Tôi phủ nhận nói."]
+  },
+  {
+    title:"Đoạn 3",
+    para:"“那是后来。开始你是这样吗？我仔细观察过，你三分之二的棋子是在前三分之一的时间失去的。这期间你好像很有把握，下棋时不假思索，拿起来就走，失去了也不觉得可惜。因为你觉得棋子很多，失一两个不算什么。后三分之二的时间，你又犯了相反的错误：对棋子过于珍惜，每走一步都过于谨慎，一个棋子也不想失，反而一个一个都失去了。",
+    vi:["“Đó là về sau. Lúc bắt đầu con có như vậy không? Bố đã quan sát kỹ, hai phần ba quân cờ của con bị mất trong một phần ba thời gian đầu. Trong khoảng thời gian đó con có vẻ rất tự tin, đánh cờ không cần suy nghĩ, cầm lên là đi, mất rồi cũng không thấy tiếc. Vì con nghĩ quân cờ nhiều, mất một hai quân chẳng đáng gì. Trong hai phần ba thời gian sau, con lại mắc phải sai lầm ngược lại: quá trân trọng quân cờ, mỗi nước đi đều quá thận trọng, không muốn mất một quân nào, nhưng trái lại lại mất từng quân một."]
+  },
+  {
+    title:"Đoạn 4",
+    para:"说到这，父亲停下来，把棋子重新在棋盘上摆好，抬起头，看着我，问：“这是一盘待下的棋。我问你，下棋的基本原则是什么？”我想也没想，脱口而出：“赢啊！”“那是目的。”父亲用责备的眼光看了我一眼，“至于原则，是要考虑得失。有得必然有失，有失才会有得。每走一步，你事先都应该想清楚：为了赢得什么，你愿意失去什么，这样才可能赢。可惜，大部分人都像你这样，开始不考虑得失，等到后来失去得多了，又开始舍不得，后果就是屡下屡败。其实不仅是下棋，人生也是如此啊！”",
+    vi:["Nói đến đây, bố dừng lại, xếp lại quân cờ trên bàn cờ, ngẩng đầu lên, nhìn tôi, hỏi: “Đây là một ván cờ đang chờ đánh. Bố hỏi con, nguyên tắc cơ bản của việc đánh cờ là gì?” Tôi không nghĩ ngợi gì, buột miệng nói ra: “Là thắng ạ!” “Đó là mục đích.” Bố nhìn tôi bằng ánh mắt trách móc, “Còn về nguyên tắc, là phải cân nhắc được và mất. Có được ắt sẽ có mất, có mất mới có được. Mỗi nước đi, con phải suy nghĩ rõ ràng từ trước: để thắng được điều gì, con sẵn lòng mất đi điều gì, như vậy mới có thể thắng. Đáng tiếc là, phần lớn mọi người đều giống như con, lúc đầu không cân nhắc được mất, đến khi mất nhiều rồi mới bắt đầu tiếc nuối, hậu quả là thua hết ván này đến ván khác. Thực ra không chỉ đánh cờ, cuộc đời cũng như vậy đó!”"]
+  }
+];
+
+/* ======================= DATA: CÂU HỎI ĐỌC HIỂU (cố định, dựa trên bài khóa) ======================= */
+const READING_BANK = [
+  {type:"mcq", q:"“我”的父亲是做什么工作的？", correct:"象棋教练", wrong:["医生","老师","司机"]},
+  {type:"mcq", q:"第一次下棋，“我”输得怎么样？", correct:"很快就输了", wrong:["赢了","差一点儿赢","下了很久才输"]},
+  {type:"mcq", q:"父亲认为“我”输棋最主要的原因是什么？", correct:"心态不对，不珍惜棋子", wrong:["技术不好","经验不足","运气不好"]},
+  {type:"mcq", q:"根据父亲的观察，“我”在前三分之一的时间是什么样的下棋状态？", correct:"不假思索，随便走", wrong:["非常谨慎","想了很久才走","不想下棋"]},
+  {type:"mcq", q:"“我”在后三分之二的时间又犯了什么错误？", correct:"对棋子过于珍惜、过于谨慎", wrong:["太粗心","不想赢","忘记规则"]},
+  {type:"mcq", q:"父亲认为下棋最重要的原则是什么？", correct:"要考虑得失", wrong:["一定要赢","要下得快","要有经验"]},
+  {type:"mcq", q:"文章最后说，这个道理只适用于下棋吗？", correct:"不是，人生也是如此", wrong:["是的，只适用于下棋","文章没有说","只适用于比赛"]},
+  {type:"tf", q:"“我”第一次和父亲下棋就赢了。", correct:false, explain:"“我”输了。"},
+  {type:"tf", q:"父亲认为“我”输棋是因为技术和经验不够。", correct:false, explain:"父亲认为这只是次要因素，最重要的是心态问题。"},
+  {type:"tf", q:"“我”前三分之一的时间下棋很随便，不假思索。", correct:true},
+  {type:"tf", q:"“我”后三分之二的时间因为太谨慎，反而输得更多。", correct:true},
+  {type:"tf", q:"父亲说，下棋和人生的道理是一样的。", correct:true}
+];
+
+/* ======================= DATA: BÀI TẬP ĐIỀN TỪ (gõ chữ Hán) ======================= */
+const FILL_BANK = [
+  {sentence:"这次考试没考好，是一次很好的＿＿＿＿，下次要注意。", hint:"bài học", answers:["教训"]},
+  {sentence:"做决定之前，我们应该仔细＿＿＿＿情况，不要冲动。", hint:"quan sát", answers:["观察"]},
+  {sentence:"保持好的＿＿＿＿，遇到困难才不会轻易放弃。", hint:"tâm thái", answers:["心态"]},
+  {sentence:"我们应该＿＿＿＿现在拥有的一切。", hint:"trân trọng", answers:["珍惜"]},
+  {sentence:"每件事都有它的＿＿＿＿和后果，要考虑清楚。", hint:"được và mất", answers:["得失"]},
+  {sentence:"他做事总是很＿＿＿＿，从不冒险。", hint:"thận trọng", answers:["谨慎"]}
+];
+
+/* ======================= DATA: CÂU HỎI MỞ RỘNG (giáo viên chấm) ======================= */
+const EXTENDED_BANK = [
+  "你觉得父亲教给“我”的道理对生活有什么帮助？",
+  "你在生活中有没有过“因为不珍惜而失去”的经历？",
+  "你同意“有得必然有失，有失才会有得”这句话吗？为什么？",
+  "如果是你，你会怎么调整自己的心态来面对失败？"
+];
+
+/* ======================= HELPERS ======================= */
+function shuffle(arr){
+  const a = arr.slice();
+  for(let i=a.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [a[i],a[j]] = [a[j],a[i]];
+  }
+  return a;
+}
+function pickN(arr,n){ return shuffle(arr).slice(0,n); }
+function otherIndices(pool, exclude){ return pool.filter(i=>i!==exclude); }
+function buildOptions(correctText, distractorTexts){
+  const opts = [{text:correctText, correct:true}, ...distractorTexts.map(t=>({text:t, correct:false}))];
+  return shuffle(opts);
+}
+function makeBlank(sentence, word){ return sentence.replace(word, "____"); }
+
+/* ======================= QUESTION BUILDERS: TỪ VỰNG ======================= */
+function buildTypeA(idx){
+  const w = VOCAB[idx];
+  const distractIdx = pickN(otherIndices(ALL_IDX, idx), 3);
+  return {badge:"Trắc nghiệm", prompt:`${w.han} (${w.pinyin}) có nghĩa là gì?`, promptZh:true,
+    hint:"Chọn nghĩa tiếng Việt đúng.", options: buildOptions(w.vi, distractIdx.map(i=>VOCAB[i].vi))};
+}
+function buildTypeB(idx){
+  const w = VOCAB[idx];
+  const distractIdx = pickN(otherIndices(ALL_IDX, idx), 3);
+  return {badge:"Nối từ với nghĩa", prompt:`Từ tiếng Trung nào có nghĩa là "${w.vi}"?`, promptZh:false,
+    hint:"Chọn từ Hán tự phù hợp.", options: buildOptions(`${w.han} (${w.pinyin})`, distractIdx.map(i=>`${VOCAB[i].han} (${VOCAB[i].pinyin})`))};
+}
+function buildTypeC(idx){
+  const w = VOCAB[idx];
+  const distractIdx = pickN(otherIndices(SIMPLE_IDX, idx), 3);
+  return {badge:"Điền từ vào chỗ trống", prompt: makeBlank(w.exHan, w.han), promptZh:true,
+    hint:`Gợi ý: ${w.exVi}`, options: buildOptions(`${w.han} (${w.pinyin})`, distractIdx.map(i=>`${VOCAB[i].han} (${VOCAB[i].pinyin})`))};
+}
+function buildTypeD(idx){
+  const w = VOCAB[idx];
+  const distractIdx = pickN(otherIndices(ALL_IDX, idx), 3);
+  return {badge:"Dịch Việt → Trung", prompt: w.exVi, promptZh:false,
+    hint:"Chọn câu tiếng Trung có nghĩa tương ứng.", options: buildOptions(w.exHan, distractIdx.map(i=>VOCAB[i].exHan))};
+}
+function buildTypeE(idx){
+  const w = VOCAB[idx];
+  const distractIdx = pickN(otherIndices(ALL_IDX, idx), 3);
+  return {badge:"Dịch Trung → Việt", prompt: w.exHan, promptZh:true,
+    hint:"Chọn câu tiếng Việt có nghĩa tương ứng.", options: buildOptions(w.exVi, distractIdx.map(i=>VOCAB[i].exVi))};
+}
+function generateVocabQuiz(){
+  const idxA = pickN(ALL_IDX,4), idxB = pickN(ALL_IDX,4), idxD = pickN(ALL_IDX,4), idxE = pickN(ALL_IDX,4);
+  const idxC = pickN(SIMPLE_IDX,4);
+  const qs = [...idxA.map(buildTypeA), ...idxB.map(buildTypeB), ...idxC.map(buildTypeC), ...idxD.map(buildTypeD), ...idxE.map(buildTypeE)];
+  return shuffle(qs);
+}
+
+/* ======================= QUESTION BUILDERS: ĐỌC HIỂU ======================= */
+function generateReadingQuiz(){
+  return shuffle(READING_BANK.map(item=>{
+    if(item.type==="mcq"){
+      return {badge:"Đọc hiểu · Trắc nghiệm", promptZh:true, prompt:item.q, hint:"Chọn đáp án đúng dựa trên bài khóa.",
+        options: buildOptions(item.correct, item.wrong), reading:true};
+    } else {
+      return {badge:"Đọc hiểu · Đúng/Sai", promptZh:true, prompt:item.q,
+        hint: item.explain ? `Gợi ý: ${item.explain}` : "Chọn Đúng hoặc Sai dựa trên bài khóa.",
+        options: shuffle([{text:"Đúng", correct:item.correct===true},{text:"Sai", correct:item.correct===false}]), reading:true, tf:true};
+    }
+  }));
+}
+
+/* ======================= STATE ======================= */
+let vocabQuestions = [], readingQuestions = [];
+let vocabAnswers = [], readingAnswers = [];
+let fillAnswers = [];
+let submitted = false;
+let timeLeft = 25*60;
+let timerId = null;
+
+/* ======================= RENDER: VOCAB ======================= */
+const vocabGrid = document.getElementById('vocabGrid');
+function renderVocab(){
+  vocabGrid.innerHTML = VOCAB.map((w,i)=>`
+    <div class="vocab-card" style="animation-delay:${Math.min(i*20,400)}ms">
+      <div class="vocab-index">${i+1}</div>
+      <div class="vocab-han">${w.han}</div>
+      <div class="vocab-pinyin">${w.pinyin}</div>
+      <div class="vocab-vi">Nghĩa: <b>${w.vi}</b></div>
+      <div class="vocab-example">
+        <div class="ex-han">${w.exHan}</div>
+        <div class="ex-vi">${w.exVi}</div>
+      </div>
+    </div>
+  `).join('');
+}
+document.getElementById('toggleVocab').addEventListener('click', (e)=>{
+  const hidden = vocabGrid.style.display === 'none';
+  vocabGrid.style.display = hidden ? 'grid' : 'none';
+  e.target.textContent = hidden ? 'Ẩn bảng từ vựng' : 'Hiện bảng từ vựng';
+});
+
+/* ======================= RENDER: PASSAGE ======================= */
+const passageList = document.getElementById('passageList');
+function renderPassages(){
+  passageList.innerHTML = PASSAGES.map((p,i)=>{
+    const viBody = p.vi.map(v=>`<div>${v}</div>`).join('');
+    return `
+      <div class="passage-card">
+        <div class="passage-top">
+          <span class="passage-title">${p.title}</span>
+          <button class="btn btn-ghost btn-small vi-toggle" data-idx="${i}">Xem bản dịch</button>
+        </div>
+        <div class="passage-para">${p.para}</div>
+        <div class="vi-block" id="vi-${i}">${viBody}</div>
+      </div>
+    `;
+  }).join('');
+
+  passageList.querySelectorAll('.vi-toggle').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      const idx = btn.dataset.idx;
+      const block = document.getElementById(`vi-${idx}`);
+      const shown = block.classList.toggle('show');
+      btn.textContent = shown ? 'Ẩn bản dịch' : 'Xem bản dịch';
+    });
+  });
+}
+document.getElementById('toggleVi').addEventListener('click', (e)=>{
+  const blocks = passageList.querySelectorAll('.vi-block');
+  const anyHidden = [...blocks].some(b=>!b.classList.contains('show'));
+  blocks.forEach(b=> b.classList.toggle('show', anyHidden));
+  passageList.querySelectorAll('.vi-toggle').forEach(btn=> btn.textContent = anyHidden ? 'Ẩn bản dịch' : 'Xem bản dịch');
+  e.target.textContent = anyHidden ? 'Ẩn bản dịch tất cả' : 'Hiện bản dịch tất cả';
+});
+
+/* ======================= RENDER: QUIZ (dùng chung cho cả 2 phần) ======================= */
+function renderQuizList(container, questions, prefix, answers, onClick){
+  container.innerHTML = questions.map((q,qi)=>`
+    <div class="question-card" id="${prefix}-${qi}" style="animation-delay:${qi*18}ms">
+      <div class="q-top">
+        <span class="q-num">Câu ${qi+1}/${questions.length}</span>
+        <span class="q-badge ${q.reading?'reading':''}">${q.badge}</span>
+      </div>
+      <div class="q-prompt ${q.promptZh ? 'zh':''}">${q.prompt}</div>
+      <div class="q-hint">${q.hint}</div>
+      <div class="options ${q.tf?'tf':''}">
+        ${q.options.map((o,oi)=>`
+          <button class="option-btn ${ZH_RE.test(o.text)?'zh':''}" data-qi="${qi}" data-oi="${oi}">${o.text}</button>
+        `).join('')}
+      </div>
+    </div>
+  `).join('');
+  container.querySelectorAll('.option-btn').forEach(btn=>{
+    btn.addEventListener('click', (e)=>onClick(e, prefix, answers));
+  });
+}
+
+function onOptionClick(e, prefix, answers){
+  if(submitted) return;
+  const qi = Number(e.currentTarget.dataset.qi);
+  const oi = Number(e.currentTarget.dataset.oi);
+  answers[qi] = oi;
+  const card = document.getElementById(`${prefix}-${qi}`);
+  card.querySelectorAll('.option-btn').forEach(b=>b.classList.remove('selected'));
+  e.currentTarget.classList.add('selected');
+  updateProgress();
+}
+
+function renderAllQuiz(){
+  renderQuizList(document.getElementById('vocabQuizList'), vocabQuestions, 'vq', vocabAnswers, onOptionClick);
+  renderQuizList(document.getElementById('readingQuizList'), readingQuestions, 'rq', readingAnswers, onOptionClick);
+  document.getElementById('vocabQuizCnt').textContent = `${vocabQuestions.length} câu`;
+  document.getElementById('readingQuizCnt').textContent = `${readingQuestions.length} câu`;
+  renderFillQuiz();
+  renderExtended();
+}
+
+/* ---------- Bài tập điền từ (nhập chữ Hán) ---------- */
+const fillQuizList = document.getElementById('fillQuizList');
+function renderFillQuiz(){
+  fillQuizList.innerHTML = FILL_BANK.map((item,qi)=>`
+    <div class="question-card" id="fq-${qi}" style="animation-delay:${qi*18}ms">
+      <div class="q-top">
+        <span class="q-num">Câu ${qi+1}/${FILL_BANK.length}</span>
+        <span class="q-badge">Điền từ vào chỗ trống</span>
+      </div>
+      <div class="q-prompt zh">${item.sentence}</div>
+      <div class="q-hint">Gợi ý nghĩa: ${item.hint}</div>
+      <input type="text" class="fill-input" id="fq-input-${qi}" placeholder="Gõ chữ Hán…" autocomplete="off">
+      <div class="fill-answer" id="fq-answer-${qi}">Đáp án đúng: ${item.answers[0]}</div>
+    </div>
+  `).join('');
+  fillQuizList.querySelectorAll('.fill-input').forEach((inp,qi)=>{
+    inp.addEventListener('input', ()=>{
+      fillAnswers[qi] = inp.value.trim();
+      updateProgress();
+    });
+  });
+}
+
+/* ---------- Câu hỏi mở rộng (không chấm điểm) ---------- */
+const extendedList = document.getElementById('extendedList');
+function renderExtended(){
+  extendedList.innerHTML = EXTENDED_BANK.map((q,qi)=>`
+    <div class="extended-card">
+      <div class="extended-q zh">${qi+1}. ${q}</div>
+      <textarea class="extended-textarea" placeholder="Viết câu trả lời của bạn ở đây…"></textarea>
+      <div class="extended-note">Câu hỏi mở — giáo viên sẽ chấm phần trả lời này riêng.</div>
+    </div>
+  `).join('');
+}
+
+function updateProgress(){
+  const answeredV = vocabAnswers.filter(a=>a!==undefined && a!==null).length;
+  const answeredR = readingAnswers.filter(a=>a!==undefined && a!==null).length;
+  const answeredF = fillAnswers.filter(a=>a && a.length>0).length;
+  const total = vocabQuestions.length + readingQuestions.length + FILL_BANK.length;
+  const answered = answeredV + answeredR + answeredF;
+  document.getElementById('progressText').textContent = `${answered}/${total}`;
+  document.getElementById('progressFill').style.width = `${(answered/total)*100}%`;
+}
+
+/* ======================= TIMER ======================= */
+const timerEl = document.getElementById('timer');
+function formatTime(s){
+  const m = Math.floor(s/60).toString().padStart(2,'0');
+  const sec = (s%60).toString().padStart(2,'0');
+  return `⏱ ${m}:${sec}`;
+}
+function startTimer(){
+  clearInterval(timerId);
+  timeLeft = 25*60;
+  timerEl.classList.remove('low');
+  timerEl.textContent = formatTime(timeLeft);
+  timerId = setInterval(()=>{
+    timeLeft--;
+    timerEl.textContent = formatTime(Math.max(timeLeft,0));
+    if(timeLeft<=60) timerEl.classList.add('low');
+    if(timeLeft<=0){
+      clearInterval(timerId);
+      if(!submitted) submitQuiz(true);
+    }
+  },1000);
+}
+
+/* ======================= SUBMIT / GRADE ======================= */
+const resultPanel = document.getElementById('resultPanel');
+function gradeSection(questions, prefix, answers){
+  let score = 0;
+  questions.forEach((q,qi)=>{
+    const card = document.getElementById(`${prefix}-${qi}`);
+    const buttons = card.querySelectorAll('.option-btn');
+    const chosen = answers[qi];
+    buttons.forEach((b,oi)=>{
+      b.disabled = true;
+      if(q.options[oi].correct){
+        b.classList.add('correct');
+        b.innerHTML += ' <span class="mark">✓</span>';
+      }
+      if(oi===chosen && !q.options[oi].correct){
+        b.classList.add('wrong');
+        b.innerHTML += ' <span class="mark">✗</span>';
+        card.classList.add('shake');
+      }
+    });
+    if(chosen!==undefined && chosen!==null && q.options[chosen].correct) score++;
+  });
+  return score;
+}
+
+function gradeFill(){
+  let score = 0;
+  FILL_BANK.forEach((item,qi)=>{
+    const inp = document.getElementById(`fq-input-${qi}`);
+    const answerNote = document.getElementById(`fq-answer-${qi}`);
+    const val = (fillAnswers[qi] || '').trim();
+    const isCorrect = item.answers.includes(val);
+    inp.disabled = true;
+    inp.classList.add(isCorrect ? 'correct' : 'wrong');
+    answerNote.classList.add('show');
+    if(isCorrect) score++;
+  });
+  return score;
+}
+
+function submitQuiz(auto){
+  if(submitted) return;
+  submitted = true;
+  clearInterval(timerId);
+
+  const scoreVocab = gradeSection(vocabQuestions, 'vq', vocabAnswers);
+  const scoreReading = gradeSection(readingQuestions, 'rq', readingAnswers);
+  const scoreFill = gradeFill();
+  const total = scoreVocab + scoreReading + scoreFill;
+  const totalMax = vocabQuestions.length + readingQuestions.length + FILL_BANK.length;
+
+  document.getElementById('scoreNum').textContent = `${total}/${totalMax}`;
+  document.getElementById('scoreVocab').textContent = `${scoreVocab}/${vocabQuestions.length}`;
+  document.getElementById('scoreReading').textContent = `${scoreReading}/${readingQuestions.length}`;
+  document.getElementById('scoreFill').textContent = `${scoreFill}/${FILL_BANK.length}`;
+
+  const pct = Math.round((total/totalMax)*100);
+  let msg, sub;
+  if(pct>=90){ msg='太厉害了！Xuất sắc!'; sub='Bạn nắm rất vững cả từ vựng lẫn nội dung bài khóa 27.'; }
+  else if(pct>=70){ msg='做得不错！Khá tốt!'; sub='Chỉ còn vài chỗ cần ôn thêm.'; }
+  else if(pct>=50){ msg='继续加油！Cố gắng thêm nhé!'; sub='Xem lại bảng từ vựng và bài khóa rồi thử lại lần nữa.'; }
+  else{ msg='别灰心，再来一次！Đừng nản, làm lại nhé!'; sub='Ôn lại từ vựng và bài khóa phía trên rồi luyện lại.'; }
+  document.getElementById('resultMsg').textContent = (auto? '⏰ Hết giờ! ' : '') + msg;
+  document.getElementById('resultSub').textContent = sub;
+
+  resultPanel.classList.add('show');
+  document.getElementById('submitBtn').disabled = true;
+  resultPanel.scrollIntoView({behavior:'smooth', block:'center'});
+}
+
+/* ======================= RESTART ======================= */
+function initQuiz(){
+  vocabQuestions = generateVocabQuiz();
+  readingQuestions = generateReadingQuiz();
+  vocabAnswers = [];
+  readingAnswers = [];
+  fillAnswers = [];
+  submitted = false;
+  document.getElementById('submitBtn').disabled = false;
+  resultPanel.classList.remove('show');
+  document.getElementById('sealStamp').style.animation = 'none';
+  void document.getElementById('sealStamp').offsetWidth;
+  document.getElementById('sealStamp').style.animation = '';
+  renderAllQuiz();
+  updateProgress();
+  startTimer();
+}
+
+document.getElementById('submitBtn').addEventListener('click', ()=>submitQuiz(false));
+document.getElementById('restartBtn').addEventListener('click', initQuiz);
+
+/* ======================= INIT ======================= */
+renderVocab();
+renderPassages();
+initQuiz();
+</script>
+</body>
+</html>
